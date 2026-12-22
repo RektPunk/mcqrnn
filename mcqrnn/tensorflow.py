@@ -99,7 +99,9 @@ class MCQRNNRegressor:
                 total_loss = loss + sum(model_local.losses)
 
             gradients = tape.gradient(total_loss, model_local.trainable_variables)
-            optimizer.apply_gradients(zip(gradients, model_local.trainable_variables))
+            optimizer.apply_gradients(
+                zip(gradients, model_local.trainable_variables, strict=False)
+            )
             return total_loss
 
         for epoch in range(self.epochs):
