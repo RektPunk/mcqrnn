@@ -12,11 +12,11 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = [
-    "pytest>=9.1.1",
-]
+dev = ["pytest>=9.1.1"]
 
 [tool.pytest.ini_options]
-filterwarnings = [
-    "ignore::DeprecationWarning:gast"
-]
+filterwarnings = ["ignore::DeprecationWarning:gast"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "SIM"]
+ignore = ["E501"]
